@@ -1122,6 +1122,7 @@ GameObject:
   - component: {fileID: 693090005}
   - component: {fileID: 693090004}
   - component: {fileID: 693090003}
+  - component: {fileID: 693090007}
   m_Layer: 0
   m_Name: Camera
   m_TagString: Untagged
@@ -1214,7 +1215,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 21.6
+  field of view: 60
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -1240,13 +1241,29 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 693090002}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.01437578, y: 0.98379695, z: -0.0924884, w: -0.15291445}
-  m_LocalPosition: {x: 5.4, y: 3.86, z: 9.99}
-  m_LocalScale: {x: 0.5750002, y: 0.4875, z: 1}
+  m_LocalRotation: {x: 0.22529112, y: 0, z: 0, w: 0.9742915}
+  m_LocalPosition: {x: 1.21, y: 4.8, z: -8.39}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 10.741, y: -162.33, z: 0}
+  m_LocalEulerAnglesHint: {x: 26.04, y: 0, z: 0}
+--- !u!114 &693090007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 693090002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d0fef4a27738ce4aae5dc6a9d74d296, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
+  playerPos: {fileID: 1501643007}
+  offsetX: 0
+  offsetY: 4.87
+  offsetZ: -5.05
 --- !u!1 &742156984
 GameObject:
   m_ObjectHideFlags: 0
@@ -2652,7 +2669,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
   controller: {fileID: 1501643008}
-  moveSpeed: 3
+  walkSpeed: 4
+  runSpeed: 8
 --- !u!95 &1501643006
 Animator:
   serializedVersion: 7
