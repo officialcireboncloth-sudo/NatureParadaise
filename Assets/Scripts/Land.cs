@@ -40,11 +40,11 @@ public class Land : MonoBehaviour
         SwitchLandStatus(landStatus);
     }
 
-    public void ShowSelect(bool show)
+    public void Select(bool toggle)
     {
         if (select != null)
         {
-            select.SetActive(show);
+            select.SetActive(toggle);
         }
     }
 
@@ -57,28 +57,33 @@ public class Land : MonoBehaviour
         switch (statusToSwitch)
         {
             case LandStatus.Soil:
-                if (soilMat != null) rend.material = soilMat;
+                if (soilMat != null)
+                    rend.material = soilMat;
                 break;
 
             case LandStatus.Farmland:
-                if (farmlandMat != null) rend.material = farmlandMat;
+                if (farmlandMat != null)
+                    rend.material = farmlandMat;
                 break;
 
             case LandStatus.Watered:
-                if (wateredMat != null) rend.material = wateredMat;
+                if (wateredMat != null)
+                    rend.material = wateredMat;
                 break;
         }
     }
 
     public void Interact()
     {
+        // simulasi cangkul: hanya 1x, dari Soil jadi Farmland
         if (landStatus == LandStatus.Soil)
         {
+            Debug.Log("Cangkul tanah");
             SwitchLandStatus(LandStatus.Farmland);
         }
-        else if (landStatus == LandStatus.Farmland)
+        else
         {
-            SwitchLandStatus(LandStatus.Watered);
+            Debug.Log("Tanah sudah dicangkul");
         }
     }
 }

@@ -10,16 +10,19 @@ public class PlayerController : MonoBehaviour
 
     private Vector2 moveInput;
     private Animator animator;
+    private PlayerInteraction playerInteraction;
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
         animator = GetComponent<Animator>();
+        playerInteraction = GetComponentInChildren<PlayerInteraction>();
     }
 
     void Update()
     {
         Move();
+        Interact();
     }
 
     public void OnMove(InputValue value)
@@ -31,7 +34,6 @@ public class PlayerController : MonoBehaviour
     {
         Vector3 dir = new Vector3(moveInput.x, 0f, moveInput.y).normalized;
 
-        // cek tombol shift langsung
         bool isRunning = Keyboard.current != null && Keyboard.current.leftShiftKey.isPressed;
 
         if (dir.magnitude < 0.1f)
@@ -48,8 +50,18 @@ public class PlayerController : MonoBehaviour
         transform.rotation = Quaternion.LookRotation(dir);
         controller.Move(move);
 
-        // 🔥 ini kunci animasi
         animator.SetFloat("Speed", dir.magnitude);
         animator.SetBool("Running", isRunning);
+    }
+
+    void Interact()
+    {
+        if (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame)
+        {
+            if (playerInteraction != null)
+            {
+                playerInteraction.Interact();
+            }
+        }
     }
 }

@@ -1,81 +1,73 @@
 ﻿using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PlayerInteraction : MonoBehaviour
 {
-    public Camera mainCamera;
-    public float mouseRayDistance = 100f;
+    public float rayDistance = 1.5f;
 
-    private Land currentLand;
-
-    void Start()
-    {
-        if (mainCamera == null)
-        {
-            mainCamera = Camera.main;
-        }
-    }
+    private Land selectedLand;
 
     void Update()
     {
-        HoverLand();
-        ClickLand();
+        CheckSelection();
     }
 
-    void HoverLand()
+    void CheckSelection()
     {
-        if (mainCamera == null || Mouse.current == null)
+        RaycastHit hit;
+        Vector3 origin = transform.position + transform.forward * 0.2f;
+
+        Debug.DrawRay(origin, Vector3.down * rayDistance, Color.red);
+
+        if (Physics.Raycast(origin, Vector3.down, out hit, rayDistance))
+        {
+            OnInteractableHit(hit);
+        }
+        else
+        {
+            ClearSelection();
+        }
+    }
+
+    void OnInteractableHit(RaycastHit hit)
+    {
+        Collider other = hit.collider;
+
+        Land land = other.GetComponent<Land>();
+
+        if (land == null)
+        {
+            land = other.GetComponentInParent<Land>();
+        }
+
+        if (land == null)
         {
             ClearSelection();
             return;
         }
 
-        Ray ray = mainCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
-
-        if (Physics.Raycast(ray, out RaycastHit hit, mouseRayDistance))
+        if (selectedLand != land)
         {
-            Land land = hit.collider.GetComponent<Land>();
-
-            if (land == null)
-            {
-                land = hit.collider.GetComponentInParent<Land>();
-            }
-
-            if (land != null)
-            {
-                if (currentLand != land)
-                {
-                    ClearSelection();
-                    currentLand = land;
-                    currentLand.ShowSelect(true);
-                }
-
-                return;
-            }
+            ClearSelection();
+            selectedLand = land;
+            selectedLand.Select(true);
+            Debug.Log("Kena tanah");
         }
-
-        ClearSelection();
     }
 
-    void ClickLand()
+    public void Interact()
     {
-        if (Mouse.current == null) return;
-
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (selectedLand != null)
         {
-            if (currentLand != null)
-            {
-                currentLand.Interact();
-            }
+            selectedLand.Interact();
         }
     }
 
     void ClearSelection()
     {
-        if (currentLand != null)
+        if (selectedLand != null)
         {
-            currentLand.ShowSelect(false);
-            currentLand = null;
+            selectedLand.Select(false);
+            selectedLand = null;
         }
     }
 }
